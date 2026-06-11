@@ -1,0 +1,259 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#231932;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+.stars{
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px);
+background-size:45px 45px;
+opacity:.25;
+animation:starsMove 40s linear infinite;
+z-index:-1;
+}
+
+@keyframes starsMove{
+from{transform:translateY(0);}
+to{transform:translateY(-300px);}
+}
+
+.card{
+background:rgba(244,226,232,.97);
+width:90%;
+max-width:480px;
+padding:35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+animation:appear .8s ease;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+#photo{
+width:250px;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:20px;
+transition:opacity .25s ease;
+}
+
+h1{
+color:#4a2840;
+margin-bottom:25px;
+font-weight:600;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+button{
+border:none;
+border-radius:14px;
+padding:14px 30px;
+cursor:pointer;
+font-size:17px;
+transition:.35s ease;
+}
+
+#yesBtn{
+background:#6c4f70;
+color:white;
+}
+
+#noBtn{
+background:#dcc4d6;
+color:#4a2840;
+}
+
+.final{
+animation:appear .8s ease;
+}
+
+@media(max-width:500px){
+
+#photo{
+width:220px;
+height:220px;
+}
+
+button{
+font-size:16px;
+padding:12px 24px;
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="card" id="card">
+
+<img
+id="photo"
+src="https://files.catbox.moe/q0u2fe.gif"
+>
+
+<h1 id="question">Do you love me?</h1>
+
+<div class="buttons">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+
+</div>
+
+<script>
+
+const photo = document.getElementById("photo");
+const question = document.getElementById("question");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const card = document.getElementById("card");
+
+let count = -1;
+
+const images = [
+"https://files.catbox.moe/q0u2fe.gif",
+"https://files.catbox.moe/fvj9yw.gif",
+"https://files.catbox.moe/4l6qmc.gif",
+"https://files.catbox.moe/1b2foc.gif",
+"https://files.catbox.moe/4c5qwn.gif"
+];
+
+const texts = [
+"Do you love me?",
+"Are you sure?",
+"Really sure?",
+"Think again...",
+"Last chance!"
+];
+
+function nextStep(){
+
+count++;
+
+if(count >= images.length){
+
+noBtn.style.opacity = "0";
+noBtn.style.transform = "scale(0)";
+noBtn.style.pointerEvents = "none";
+return;
+
+}
+
+photo.style.opacity = "0";
+
+setTimeout(() => {
+
+photo.src = images[count];
+question.textContent = texts[count];
+
+photo.style.opacity = "1";
+
+yesBtn.style.transform =
+`scale(${1 + (count * 0.25)})`;
+
+}, 200);
+
+}
+
+noBtn.addEventListener("mouseover", nextStep);
+noBtn.addEventListener("click", nextStep);
+noBtn.addEventListener("touchstart", nextStep);
+
+yesBtn.addEventListener("click", () => {
+
+card.innerHTML = `
+<div class="final">
+
+<img
+src="https://files.catbox.moe/4c5qwn.gif"
+style="
+width:260px;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+">
+
+<h1 style="
+margin-top:25px;
+color:#4a2840;
+">
+I knew it 💜
+</h1>
+
+<p style="
+color:#6c4f70;
+font-size:18px;
+margin-top:10px;
+">
+Thank you for choosing Yes.
+</p>
+
+<button
+onclick="window.location.href='love.html'"
+style="
+margin-top:20px;
+background:#6c4f70;
+color:white;
+border:none;
+padding:14px 35px;
+border-radius:14px;
+font-size:18px;
+cursor:pointer;
+">
+NEXT
+</button>
+
+</div>
+`;
+
+});
+
+</script>
+
+</body>
+</html>
+```
+
